@@ -110,9 +110,9 @@ public class Laberinto{
 	private void cargarLaberinto(String archivoLaberinto) throws IOException {
 		BufferedReader br = new BufferedReader(new FileReader(archivoLaberinto));
 		String linea = br.readLine();
-		String[] dimensiones = linea.split("x");
-		int filas = Integer.parseInt(dimensiones[0]);
-		int columnas = Integer.parseInt(dimensiones[1]);
+		String[] hacer = linea.split("x");
+		int filas = Integer.parseInt(hacer[0]);
+		int columnas = Integer.parseInt(hacer[1]);
 
 		laberinto = new char[filas][columnas];
 
