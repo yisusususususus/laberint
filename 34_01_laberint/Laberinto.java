@@ -37,11 +37,15 @@ public class Laberinto{
     		String nombreArchivo = args[0];
 		Laberinto laberinto = new Laberinto(nombreArchivo);
 		char[][] laberintito = laberintazo(nombreArchivo);
+		char[][] primerLaberintito = laberintito;
+    		
     		while (true){
+	    		int vez = 1;
 	    		System.out.println("");
 	    		System.out.println("Intents actuals: "+intentos);
 	    		System.out.println("");
 	    		laberinto.mostrarLaberinto();
+	    		mostrarLaberinto2(primerLaberintito,laberintito,vez);
 	    		System.out.println("");
 	    		char entrada = Entrada.readLine().charAt(0);
 	    		
@@ -113,6 +117,7 @@ public class Laberinto{
 				laberinto.filaAvatar=3;
 				laberinto.columnaAvatar=0;
 				intentos++;
+				vez=1;
 			}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='G'){
 				System.out.println("Como te llamas?");
 				String nombre = Entrada.readLine();
@@ -195,6 +200,51 @@ public class Laberinto{
 			
 	}
 	
+	public static void mostrarLaberinto2(char[][] lab,char[][] labe, int vez){
+		if (vez>1){
+			for (int i = 0 ; i < lab.length ; i++){
+				for (int j = 0 ; j < lab[0].length ; j++){
+			    		if (lab[i][j]=='X' && (i==0 || j==0 || i== lab.length-1 ||j==lab[0].length-1)){
+						System.out.print('M');
+			    		}
+			    		else if ((lab[i][j]=='X' || lab[i][j]=='.' )&& (i!=0 || j!=0)){
+						System.out.print('·');
+			    		}
+			    		else if (lab[i][j]=='E'){
+						System.out.print('A');
+			    		}
+			    		else if (lab[i][j]=='G'){
+						System.out.print(' ');
+			    		}
+			    		else if (lab[i][j]=='O'){
+			    			System.out.print('K');			    		
+			    		}
+		    		}
+		    		System.out.println();
+			}
+		}else{
+		for (int i = 0 ; i < lab.length ; i++){
+				for (int j = 0 ; j < lab[0].length ; j++){
+			    		if (lab[i][j]=='X' && (i==0 || j==0 || i== lab.length-1 ||j==lab[0].length-1)){
+						System.out.print('M');
+			    		}
+			    		else if ((lab[i][j]=='X' || lab[i][j]=='.' )&& (i!=0 || j!=0)){
+						System.out.print('·');
+			    		}
+			    		else if (lab[i][j]=='E'){
+						System.out.print('A');
+			    		}
+			    		else if (lab[i][j]=='G'){
+						System.out.print(' ');
+			    		}
+			    		else if (lab[i][j]=='O'){
+			    			System.out.print('K');			    		
+			    		}
+		    		}
+		    		System.out.println();
+			}
+	}
+	}
 	
 	private void cargarLaberinto(String archivoLaberinto) throws IOException {
 		BufferedReader br = new BufferedReader(new FileReader(archivoLaberinto));
