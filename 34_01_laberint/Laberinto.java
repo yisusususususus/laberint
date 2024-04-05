@@ -2,6 +2,8 @@
 
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
 
 public class Laberinto{
@@ -23,18 +25,18 @@ public class Laberinto{
 	int columnaAvatar;
     	
     	public static void main (String[] args) throws IOException{
-    		
+    		String archivoRecord = "record.txt";
     		System.out.println("Joc del laberint");
     		System.out.println("================");
-    		
+    		System.out.println("");
     		System.out.println("H: mostra ajuda");
-    		
     		System.out.println("\nLaberint: laberint01");
-    		System.out.println("Encara no resolt");
+    		System.out.println("Rècord actual: " + record(archivoRecord));
     		
     		int intentos = 1;
     		String nombreArchivo = args[0];
 		Laberinto laberinto = new Laberinto(nombreArchivo);
+		char[][] laberintito = laberintazo(nombreArchivo);
     		while (true){
 	    		System.out.println("");
 	    		System.out.println("Intents actuals: "+intentos);
@@ -49,18 +51,81 @@ public class Laberinto{
 	    			System.out.println("Adéu CAGUETA!");
 	    			break;
 	    		}else if (entrada=='F' || entrada=='f'){
-	    			laberinto.columnaAvatar=laberinto.columnaAvatar+1;
-	    			laberinto.avatar='→';
+	    			if (laberinto.avatar == '→'){
+					
+					laberinto.columnaAvatar++;
+				} 
+				else if (laberinto.avatar == '↓'){
+					
+					laberinto.filaAvatar++;
+				}
+				else if (laberinto.avatar == '←'){
+					
+					laberinto.columnaAvatar--;
+				}
+				else if (laberinto.avatar == '↑'){
+					
+					laberinto.filaAvatar--;
+				}
 	    		}else if (entrada=='R' || entrada=='r'){
-	    			laberinto.filaAvatar=laberinto.filaAvatar+1;
-	    			laberinto.avatar='↓';
-	    		}else if (entrada=='L' || entrada=='l'){
-	    			laberinto.filaAvatar=laberinto.filaAvatar-1;
-	    			laberinto.avatar='↑';
+	    			
+	    			if (laberinto.avatar == '→'){
+					laberinto.avatar = '↓';
+					laberinto.filaAvatar++;
+				} 
+				else if (laberinto.avatar == '↓'){
+					laberinto.avatar = '←';
+					laberinto.columnaAvatar--;
+				}
+				else if (laberinto.avatar == '←'){
+					laberinto.avatar = '↑';
+					laberinto.filaAvatar--;
+				}
+				else if (laberinto.avatar == '↑'){
+					laberinto.avatar = '→';
+					laberinto.columnaAvatar++;
+				}
+				
+				
+				
+			}
+	    		else if (entrada=='L' || entrada=='l'){
+	    			if (laberinto.avatar == '→'){
+					laberinto.avatar = '↑';
+					laberinto.filaAvatar--;
+				} 
+				else if (laberinto.avatar == '↓'){
+					laberinto.avatar = '→';
+					laberinto.columnaAvatar++;
+				}
+				else if (laberinto.avatar == '←'){
+					laberinto.avatar = '↓';
+					laberinto.filaAvatar++;
+				}
+				else if (laberinto.avatar == '↑'){
+					laberinto.avatar = '←';
+					laberinto.columnaAvatar--;
+				}
 	    		}
-	    		//cambios(entrada);
+	    		if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+				System.out.println("XOC!");
+				laberinto.avatar = '→';
+				laberinto.filaAvatar=3;
+				laberinto.columnaAvatar=0;
+				intentos++;
+			}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='G'){
+				System.out.println("Como te llamas?");
+				String nombre = Entrada.readLine();
+				nuevoRecord(archivoRecord, nombre,intentos);
+				System.out.println("FELICIDADES!");
+	    		}
 	    	}
-    	}   	
+    	
+    	}
+    	public Laberinto(String archivoLaberinto) throws IOException {
+    		cargarLaberinto(archivoLaberinto);
+    		iniciarAvatar();
+  	}   	
     	public static void mostraAjuda(){
 	    	System.out.println("Les opcions disponibles són:");
 		System.out.println("H: Mostra aquest text d'ajuda");
@@ -71,10 +136,31 @@ public class Laberinto{
 		System.out.println("Q: Sortir");
 	}
 	
-  	public Laberinto(String archivoLaberinto) throws IOException {
-    		cargarLaberinto(archivoLaberinto);
-    		iniciarAvatar();
-  	}
+	public static char[][] laberintazo(String archivo) throws IOException {
+    		BufferedReader br = new BufferedReader(new FileReader(archivo));
+	    	String linea = br.readLine();
+	    	if (linea == null) {
+			return null;
+	    	}
+	    	
+		int filas = Character.getNumericValue(linea.charAt(0));
+		int columnas = Character.getNumericValue(linea.charAt(2));
+
+		char[][] laberinto = new char[filas][columnas];
+
+		String lineaLaberinto;
+		int fila = 0;
+    		while ((lineaLaberinto = br.readLine()) != null) {
+        		for (int c = 0; c < columnas; c++) {
+            			laberinto[fila][c] = lineaLaberinto.charAt(c);
+        		}
+        		fila++;
+    		}
+
+    		br.close(); 
+    		return laberinto;
+	}
+  	
   	
 
 	public void mostrarLaberinto() {
@@ -103,16 +189,19 @@ public class Laberinto{
 				}else {
 					System.out.print("·");
 				}
-			}
+			} 
 			System.out.println();
 		}
-}
+			
+	}
+	
+	
 	private void cargarLaberinto(String archivoLaberinto) throws IOException {
 		BufferedReader br = new BufferedReader(new FileReader(archivoLaberinto));
 		String linea = br.readLine();
-		String[] hacer = linea.split("x");
-		int filas = Integer.parseInt(hacer[0]);
-		int columnas = Integer.parseInt(hacer[1]);
+		String[] cosa = linea.split("x");
+		int filas = Integer.parseInt(cosa[0]);
+		int columnas = Integer.parseInt(cosa[1]);
 
 		laberinto = new char[filas][columnas];
 
@@ -136,10 +225,35 @@ public class Laberinto{
 			}
 		}		
 	}
-	/*public void cambios(char entrada){
-		if (entrada=='F' || entrada=='f'){
-			columnaAvatar=columnaAvatar+1;
-		}
-	}*/
+	
+    	
+	
+	public static String record(String archivin) throws IOException {
+    		BufferedReader br = new BufferedReader(new FileReader(archivin));
 
-}	
+    		String linea = br.readLine();
+    		br.close();
+
+    		if (linea == null) {
+        		return "Encara no resolt";
+    		}
+
+    		String[] valores = linea.split(",");
+    		if (valores.length < 2) {
+        		throw new IOException("Formato de archivo de record incorrecto");
+    		}
+
+    		String recordNombre = valores[0];
+    		int recordInt = Integer.parseInt(valores[1]);
+    		String frase = (recordNombre + " en " + recordInt + " intents");
+	 	return frase;
+	}
+	
+	public static void nuevoRecord(String archi,String nombre, int intentos) throws IOException {
+		BufferedWriter bw = new BufferedWriter(new FileWriter(archi));
+		bw.write(nombre + "," + intentos);
+		bw.close();
+	}
+	
+	
+}	                    
