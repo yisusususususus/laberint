@@ -21,9 +21,17 @@ public class Laberinto{
 	public static final char EMPTY = '·';
 	public char avatar = '→';
 	private char[][] laberinto;
-	int filaAvatar;
-	int columnaAvatar;
-    	
+	public int filaAvatar;
+	public int columnaAvatar;
+	public char getAvatar(){
+		return avatar;
+	}
+	public void setC(int c){
+		columnaAvatar=c;
+	}
+    	public void setF(int f){
+		filaAvatar=f;
+	}
     	public static void main (String[] args) throws IOException{
     		String archivoRecord = "record.txt";
     		System.out.println("Joc del laberint");
@@ -37,57 +45,101 @@ public class Laberinto{
     		String nombreArchivo = args[0];
 		Laberinto laberinto = new Laberinto(nombreArchivo);
 		char[][] laberintito = laberintazo(nombreArchivo);
-		char[][] primerLaberintito = laberintito;
-    		
-    		while (true){
-	    		int vez = 1;
+		char[][] primerLaberintito = laberintazo(nombreArchivo);
+    		int vez = 1;
+    		while (true){	    		
 	    		System.out.println("");
 	    		System.out.println("Intents actuals: "+intentos);
 	    		System.out.println("");
-	    		laberinto.mostrarLaberinto();
-	    		mostrarLaberinto2(primerLaberintito,laberintito,vez);
+	    		//laberinto.mostrarLaberinto();
+	    		mostrarLaberinto2(primerLaberintito,laberintito,vez,laberinto);
 	    		System.out.println("");
-	    		char entrada = Entrada.readLine().charAt(0);
-	    		
+	    		char entrada = Entrada.readLine().charAt(0);	    		
 	    		if (entrada=='h' || entrada=='H'){
 	    			mostraAjuda();
 	    		}else if (entrada=='q' || entrada=='Q'){
 	    			System.out.println("Adéu CAGUETA!");
 	    			break;
 	    		}else if (entrada=='F' || entrada=='f'){
-	    			if (laberinto.avatar == '→'){
-					
+	    			if (laberinto.avatar == '→'){					
 					laberinto.columnaAvatar++;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				} 
-				else if (laberinto.avatar == '↓'){
-					
+				else if (laberinto.avatar == '↓'){					
 					laberinto.filaAvatar++;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				else if (laberinto.avatar == '←'){
 					
 					laberinto.columnaAvatar--;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				else if (laberinto.avatar == '↑'){
 					
 					laberinto.filaAvatar--;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 	    		}else if (entrada=='R' || entrada=='r'){
 	    			
 	    			if (laberinto.avatar == '→'){
 					laberinto.avatar = '↓';
 					laberinto.filaAvatar++;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				} 
 				else if (laberinto.avatar == '↓'){
 					laberinto.avatar = '←';
 					laberinto.columnaAvatar--;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				else if (laberinto.avatar == '←'){
 					laberinto.avatar = '↑';
 					laberinto.filaAvatar--;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				else if (laberinto.avatar == '↑'){
 					laberinto.avatar = '→';
 					laberinto.columnaAvatar++;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				
 				
@@ -97,40 +149,67 @@ public class Laberinto{
 	    			if (laberinto.avatar == '→'){
 					laberinto.avatar = '↑';
 					laberinto.filaAvatar--;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				} 
 				else if (laberinto.avatar == '↓'){
 					laberinto.avatar = '→';
 					laberinto.columnaAvatar++;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				else if (laberinto.avatar == '←'){
 					laberinto.avatar = '↓';
 					laberinto.filaAvatar++;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 				else if (laberinto.avatar == '↑'){
 					laberinto.avatar = '←';
 					laberinto.columnaAvatar--;
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+						
+						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+					}
 				}
 	    		}
-	    		if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+	    		if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'||laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='O'){
 				System.out.println("XOC!");
 				laberinto.avatar = '→';
-				laberinto.filaAvatar=3;
-				laberinto.columnaAvatar=0;
 				intentos++;
-				vez=1;
+				laberintito = primerLaberintito;
+				vez=0;
 			}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='G'){
 				System.out.println("Como te llamas?");
 				String nombre = Entrada.readLine();
-				nuevoRecord(archivoRecord, nombre,intentos);
-				System.out.println("FELICIDADES!");
+				System.out.println(superar(archivoRecord,intentos));
+				if (superado(archivoRecord,intentos)){
+					nuevoRecord(archivoRecord,nombre,intentos);
+				}
+				break;
 	    		}
+	    		vez++;
 	    	}
     	
     	}
     	public Laberinto(String archivoLaberinto) throws IOException {
     		cargarLaberinto(archivoLaberinto);
     		iniciarAvatar();
-  	}   	
+  	}  	
     	public static void mostraAjuda(){
 	    	System.out.println("Les opcions disponibles són:");
 		System.out.println("H: Mostra aquest text d'ajuda");
@@ -165,86 +244,87 @@ public class Laberinto{
     		br.close(); 
     		return laberinto;
 	}
-  	
-  	
-
-	public void mostrarLaberinto() {
-		for (int i = 0; i < laberinto.length; i++) {
-			for (int j = 0; j < laberinto[0].length; j++) {
-				if (i == 0 && j == 0) {
-					System.out.print("┌");
-				} else if (i == 0 && j == laberinto[0].length - 1) {
-					System.out.print("┐");
-				} else if (i == laberinto.length - 1 && j == 0) {
-					System.out.print("└");
-				} else if (i == laberinto.length - 1 && j == laberinto[0].length - 1) {
-					System.out.print("┘");
-				}else if (i==0 && j!=0 && j!=laberinto.length ){
-					System.out.print("─");
-				}else if (i==laberinto.length - 1 && j!=0 && j!=laberinto.length ){
-					System.out.print("─");
-				}else if (i == filaAvatar && j == columnaAvatar) {
-					System.out.print(avatar);
-				}else if(j==0 && i!=0 && i!=laberinto.length){
-					System.out.print("│");
-				}else if (i == filaAvatar && (j == laberinto.length || j == laberinto.length -1)) {
-					System.out.print(" ");
-				}else if(j==laberinto.length && i!=0 && i!=laberinto.length){
-					System.out.print("│");
-				}else {
-					System.out.print("·");
-				}
-			} 
-			System.out.println();
-		}
-			
-	}
 	
-	public static void mostrarLaberinto2(char[][] lab,char[][] labe, int vez){
-		if (vez>1){
+	public static void mostrarLaberinto2(char[][] lab,char[][] labe, int vez, Laberinto laberinto){
+		if (vez==1){
 			for (int i = 0 ; i < lab.length ; i++){
 				for (int j = 0 ; j < lab[0].length ; j++){
-			    		if (lab[i][j]=='X' && (i==0 || j==0 || i== lab.length-1 ||j==lab[0].length-1)){
-						System.out.print('M');
+			    		if (i==0 && j==0){
+			    			System.out.print('┌');
+			    		}
+			    		else if (i==0 && j==lab[0].length-1){
+			    			System.out.print('┐');
+			    		}
+			    		else if (i==lab.length-1 && j==0){
+			    			System.out.print('└');
+			    		}
+			    		else if (i==lab.length-1 && j==lab[0].length-1){
+			    			System.out.print('┘');
+			    		}
+			    		else if (lab[i][j]=='X' && (i==0 || i== lab.length-1)){
+						System.out.print('─');
+			    		}
+			    		else if (lab[i][j]=='X' && (j==0 ||j==lab[0].length-1)){
+						System.out.print('│');
 			    		}
 			    		else if ((lab[i][j]=='X' || lab[i][j]=='.' )&& (i!=0 || j!=0)){
 						System.out.print('·');
 			    		}
 			    		else if (lab[i][j]=='E'){
-						System.out.print('A');
+			    			laberinto.setC(j);
+			    			laberinto.setF(i);
+						System.out.print('p');
 			    		}
 			    		else if (lab[i][j]=='G'){
 						System.out.print(' ');
 			    		}
 			    		else if (lab[i][j]=='O'){
-			    			System.out.print('K');			    		
+			    			System.out.print('■');			    		
 			    		}
 		    		}
 		    		System.out.println();
 			}
 		}else{
-		for (int i = 0 ; i < lab.length ; i++){
-				for (int j = 0 ; j < lab[0].length ; j++){
-			    		if (lab[i][j]=='X' && (i==0 || j==0 || i== lab.length-1 ||j==lab[0].length-1)){
-						System.out.print('M');
+		for (int i = 0 ; i < labe.length ; i++){
+				for (int j = 0 ; j < labe[0].length ; j++){
+			    		if (i==0 && j==0){
+			    			System.out.print('┌');
 			    		}
-			    		else if ((lab[i][j]=='X' || lab[i][j]=='.' )&& (i!=0 || j!=0)){
+			    		else if (i==0 && j==labe[0].length-1){
+			    			System.out.print('┐');
+			    		}
+			    		else if (i==labe.length-1 && j==0){
+			    			System.out.print('└');
+			    		}
+			    		else if (i==labe.length-1 && j==labe[0].length-1){
+			    			System.out.print('┘');
+			    		}
+			    		else if (labe[i][j]=='X' && (i==0 || i== labe.length-1)){
+						System.out.print('─');
+			    		}
+			    		else if (labe[i][j]=='X' && (j==0 ||j==labe[0].length-1)){
+						System.out.print('│');
+			    		}
+			    		else if ((labe[i][j]=='X' || labe[i][j]=='.' )&& (i!=0 || j!=0)){
 						System.out.print('·');
 			    		}
-			    		else if (lab[i][j]=='E'){
-						System.out.print('A');
+			    		else if (labe[i][j]=='E'){
+						System.out.print('p');
+						laberinto.setC(j);
+			    			laberinto.setF(i);
 			    		}
-			    		else if (lab[i][j]=='G'){
+			    		else if (labe[i][j]=='G'){
 						System.out.print(' ');
 			    		}
-			    		else if (lab[i][j]=='O'){
-			    			System.out.print('K');			    		
+			    		else if (labe[i][j]=='O'){
+			    			System.out.print('■');			    		
 			    		}
 		    		}
 		    		System.out.println();
 			}
 	}
 	}
+	
 	
 	private void cargarLaberinto(String archivoLaberinto) throws IOException {
 		BufferedReader br = new BufferedReader(new FileReader(archivoLaberinto));
@@ -299,6 +379,37 @@ public class Laberinto{
 	 	return frase;
 	}
 	
+	public static String superar(String archivin, int recordOrg) throws IOException {
+		BufferedReader br = new BufferedReader(new FileReader(archivin));
+    		String linea = br.readLine();
+    		br.close();
+    		String[] valores = linea.split(",");
+		String recordNombre = valores[0];
+    		int recordInt = Integer.parseInt(valores[1]);
+    		String frase= "";
+    		if (recordInt > recordOrg){
+    			frase = ("Has superado el record de " + recordNombre);
+    		}else{
+    			frase = ("No has superado el record :C \na la proxima sera!!");
+    		}
+	 	return frase;
+	}
+	public static boolean superado(String archivin, int intentos) throws IOException {
+		BufferedReader br = new BufferedReader(new FileReader(archivin));
+    		String linea = br.readLine();
+    		br.close();
+    		String[] valores = linea.split(",");
+		String recordNombre = valores[0];
+    		int recordInt = Integer.parseInt(valores[1]);
+    		String frase= "";
+    		if (recordInt < intentos){
+    			return false;
+    		}else{
+    			return true;
+    		}
+	 	
+	}
+	
 	public static void nuevoRecord(String archi,String nombre, int intentos) throws IOException {
 		BufferedWriter bw = new BufferedWriter(new FileWriter(archi));
 		bw.write(nombre + "," + intentos);
@@ -306,4 +417,5 @@ public class Laberinto{
 	}
 	
 	
-}	                    
+}
+	                    
