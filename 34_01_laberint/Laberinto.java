@@ -23,14 +23,25 @@ public class Laberinto{
 	private char[][] laberinto;
 	public int filaAvatar;
 	public int columnaAvatar;
-	public char getAvatar(){
+	public int pFilaAvatar;
+	public int pColumnaAvatar;
+	public char getAv(){
 		return avatar;
+	}
+	public void setAv(char avatar){
+		this.avatar=avatar;
 	}
 	public void setC(int c){
 		columnaAvatar=c;
 	}
     	public void setF(int f){
 		filaAvatar=f;
+	}
+	public void primF(int f){
+		pFilaAvatar=f;
+	}
+	public void primC(int c){
+		pColumnaAvatar=c;
 	}
     	public static void main (String[] args) throws IOException{
     		String archivoRecord = "record.txt";
@@ -51,26 +62,31 @@ public class Laberinto{
 	    		System.out.println("");
 	    		System.out.println("Intents actuals: "+intentos);
 	    		System.out.println("");
-	    		//laberinto.mostrarLaberinto();
 	    		mostrarLaberinto2(primerLaberintito,laberintito,vez,laberinto);
 	    		System.out.println("");
-	    		char entrada = Entrada.readLine().charAt(0);	    		
+	    		
+	    		String entradita = Entrada.readLine();
+	    		
+	    		if (entradita.length()==1 && entradaGuay(entradita)){
+	    		
+	    		char entrada = entradita.charAt(0);	    		
 	    		if (entrada=='h' || entrada=='H'){
 	    			mostraAjuda();
 	    		}else if (entrada=='q' || entrada=='Q'){
 	    			System.out.println("Adéu CAGUETA!");
 	    			break;
-	    		}else if (entrada=='F' || entrada=='f'){
-	    			if (laberinto.avatar == '→'){					
+	    		}
+	    		else if (entrada=='F' || entrada=='f'){
+	    			if (laberinto.getAv() == '→'){					
 					laberinto.columnaAvatar++;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				} 
-				else if (laberinto.avatar == '↓'){					
+				else if (laberinto.getAv() == '↓'){					
 					laberinto.filaAvatar++;
 					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
@@ -79,20 +95,20 @@ public class Laberinto{
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				}
-				else if (laberinto.avatar == '←'){
+				else if (laberinto.getAv() == '←'){
 					
 					laberinto.columnaAvatar--;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				}
-				else if (laberinto.avatar == '↑'){
+				else if (laberinto.getAv() == '↑'){
 					
 					laberinto.filaAvatar--;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
@@ -101,40 +117,40 @@ public class Laberinto{
 				}
 	    		}else if (entrada=='R' || entrada=='r'){
 	    			
-	    			if (laberinto.avatar == '→'){
-					laberinto.avatar = '↓';
+	    			if (laberinto.getAv() == '→'){
+					laberinto.setAv('↓');
 					laberinto.filaAvatar++;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				} 
-				else if (laberinto.avatar == '↓'){
-					laberinto.avatar = '←';
+				else if (laberinto.getAv() == '↓'){
+					laberinto.setAv('←');
 					laberinto.columnaAvatar--;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				}
-				else if (laberinto.avatar == '←'){
-					laberinto.avatar = '↑';
+				else if (laberinto.getAv() == '←'){
+					laberinto.setAv('↑');
 					laberinto.filaAvatar--;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				}
-				else if (laberinto.avatar == '↑'){
-					laberinto.avatar = '→';
+				else if (laberinto.getAv() == '↑'){
+					laberinto.setAv('→');
 					laberinto.columnaAvatar++;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&& laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
@@ -146,40 +162,40 @@ public class Laberinto{
 				
 			}
 	    		else if (entrada=='L' || entrada=='l'){
-	    			if (laberinto.avatar == '→'){
-					laberinto.avatar = '↑';
+	    			if (laberinto.getAv() == '→'){
+					laberinto.setAv('↑');
 					laberinto.filaAvatar--;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				} 
-				else if (laberinto.avatar == '↓'){
-					laberinto.avatar = '→';
+				else if (laberinto.getAv() == '↓'){
+					laberinto.setAv('→');
 					laberinto.columnaAvatar++;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				}
-				else if (laberinto.avatar == '←'){
-					laberinto.avatar = '↓';
+				else if (laberinto.getAv() == '←'){
+					laberinto.setAv('↓');
 					laberinto.filaAvatar++;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
 						primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
 					}
 				}
-				else if (laberinto.avatar == '↑'){
-					laberinto.avatar = '←';
+				else if (laberinto.getAv() == '↑'){
+					laberinto.setAv('←');
 					laberinto.columnaAvatar--;
-					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+					if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
 						laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
 					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
 						
@@ -187,11 +203,11 @@ public class Laberinto{
 					}
 				}
 	    		}
-	    		if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'||laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='O'){
+	    		if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X' || laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='O'){
+				laberintito = laberintazo(nombreArchivo);
 				System.out.println("XOC!");
 				laberinto.avatar = '→';
 				intentos++;
-				laberintito = primerLaberintito;
 				vez=0;
 			}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='G'){
 				System.out.println("Como te llamas?");
@@ -204,12 +220,330 @@ public class Laberinto{
 	    		}
 	    		vez++;
 	    	}
-    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	
+	    	else if(entradita.length()>1 && entradaGuay(entradita) && entradita.length()<8){
+	    		char entrada;
+	    		for (int i = 0; i < entradita.length() ; i++){
+	    			entrada = entradita.charAt(i);
+	    			if (Character.toUpperCase(entrada) == 'F' || Character.toUpperCase(entrada) == 'L' || Character.toUpperCase(entrada) == 'R'){
+	    				if (entrada=='F' || entrada=='f'){
+			    			if (laberinto.getAv() == '→'){					
+							laberinto.columnaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						} 
+						else if (laberinto.getAv() == '↓'){					
+							laberinto.filaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '←'){
+							
+							laberinto.columnaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&&laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '↑'){
+							
+							laberinto.filaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+		    		}else if (entrada=='R' || entrada=='r'){			    			
+			    			if (laberinto.getAv() == '→'){
+							laberinto.setAv('↓');
+							laberinto.filaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						} 
+						else if (laberinto.getAv() == '↓'){
+							laberinto.setAv('←');
+							laberinto.columnaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '←'){
+							laberinto.setAv('↑');
+							laberinto.filaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '↑'){
+							laberinto.setAv('→');
+							laberinto.columnaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&& laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}	
+					}
+		    		else if (entrada=='L' || entrada=='l'){
+			    			if (laberinto.getAv() == '→'){
+							laberinto.setAv('↑');
+							laberinto.filaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						} 
+						else if (laberinto.getAv() == '↓'){
+							laberinto.setAv('→');
+							laberinto.columnaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '←'){
+							laberinto.setAv('↓');
+							laberinto.filaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '↑'){
+							laberinto.setAv('←');
+							laberinto.columnaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+							
+			    		}
+		    			if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X' || laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='O'){
+						laberintito = laberintazo(nombreArchivo);
+						System.out.println("XOC!");
+						laberinto.avatar = '→';
+						intentos++;
+						vez=1;
+						break;
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='G'){
+						System.out.println("Como te llamas?");
+						String nombre = Entrada.readLine();
+						System.out.println(superar(archivoRecord,intentos));
+						if (superado(archivoRecord,intentos)){
+							nuevoRecord(archivoRecord,nombre,intentos);
+						}
+						break;
+			    		}
+			    	vez++;
+	    		
+	    		
+	    	}else if (Character.isDigit(entrada)){
+	    		int n1 = Character.getNumericValue(entrada);
+	    		if(n1>0){
+	    			for (int k = 0; k < n1 ; k++){
+	    				if(entradita.charAt(i+1)=='f'||entradita.charAt(i+1)=='F'){
+					if (laberinto.getAv() == '→'){					
+						laberinto.columnaAvatar++;
+						if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+							laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+						}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+							
+							primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+						}
+					} 
+					else if (laberinto.getAv() == '↓'){					
+						laberinto.filaAvatar++;
+						if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+							laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+						}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+							
+							primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+						}
+					}
+					else if (laberinto.getAv() == '←'){
+						
+						laberinto.columnaAvatar--;
+						if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+							laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+						}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+							
+							primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+						}
+					}
+		    			}else if (entradita.charAt(i+1)=='r'||entradita.charAt(i+1)=='R'){			    			
+			    			if (laberinto.getAv() == '→'){
+							laberinto.setAv('↓');
+							laberinto.filaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						} 
+						else if (laberinto.getAv() == '↓'){
+							laberinto.setAv('←');
+							laberinto.columnaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '←'){
+							laberinto.setAv('↑');
+							laberinto.filaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '↑'){
+							laberinto.setAv('→');
+							laberinto.columnaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O'&& laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}	
+					}
+		    		else if (entradita.charAt(i+1)=='l'||entradita.charAt(i+1)=='L'){
+			    			if (laberinto.getAv() == '→'){
+							laberinto.setAv('↑');
+							laberinto.filaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						} 
+						else if (laberinto.getAv() == '↓'){
+							laberinto.setAv('→');
+							laberinto.columnaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '←'){
+							laberinto.setAv('↓');
+							laberinto.filaAvatar++;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+						else if (laberinto.getAv() == '↑'){
+							laberinto.setAv('←');
+							laberinto.columnaAvatar--;
+							if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='X' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='O' && laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]!='G'){
+								laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='E';
+							}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X'){
+								
+								primerLaberintito[laberinto.filaAvatar][laberinto.columnaAvatar]='O';
+							}
+						}
+							
+			    		}
+		    			if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='X' || laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='O'){
+						laberintito = laberintazo(nombreArchivo);
+						System.out.println("XOC!");
+						laberinto.avatar = '→';
+						intentos++;
+						vez=1;
+						break;
+					}else if (laberintito[laberinto.filaAvatar][laberinto.columnaAvatar]=='G'){
+						System.out.println("Como te llamas?");
+						String nombre = Entrada.readLine();
+						System.out.println(superar(archivoRecord,intentos));
+						if (superado(archivoRecord,intentos)){
+							nuevoRecord(archivoRecord,nombre,intentos);
+						}
+						break;
+			    		}
+			    	vez++;
+	    		}	    		    	
+	    	}
+	    	i++;
+	        }
+	        
+	        else if (!entradaGuay(entradita) || entradita.isBlank() || entradita.isEmpty() || entradita.length()>=8){
+	        	System.out.println("aquesta entrada es incorrecta!");
+	        }
+	    	}
     	}
+    	}
+    	}
+    	
+    	
     	public Laberinto(String archivoLaberinto) throws IOException {
     		cargarLaberinto(archivoLaberinto);
     		iniciarAvatar();
-  	}  	
+  	} 	
     	public static void mostraAjuda(){
 	    	System.out.println("Les opcions disponibles són:");
 		System.out.println("H: Mostra aquest text d'ajuda");
@@ -273,12 +607,15 @@ public class Laberinto{
 			    		else if (lab[i][j]=='E'){
 			    			laberinto.setC(j);
 			    			laberinto.setF(i);
+			    			laberinto.primC(j);
+			    			laberinto.primF(i);
 						System.out.print('p');
 			    		}
 			    		else if (lab[i][j]=='G'){
 						System.out.print(' ');
 			    		}
 			    		else if (lab[i][j]=='O'){
+			    			labe[i][j]='O';
 			    			System.out.print('■');			    		
 			    		}
 		    		}
@@ -310,8 +647,6 @@ public class Laberinto{
 			    		}
 			    		else if (labe[i][j]=='E'){
 						System.out.print('p');
-						laberinto.setC(j);
-			    			laberinto.setF(i);
 			    		}
 			    		else if (labe[i][j]=='G'){
 						System.out.print(' ');
@@ -416,6 +751,40 @@ public class Laberinto{
 		bw.close();
 	}
 	
-	
+	public static char[][] copiaLaberintito(char[][] laberinto){
+		return laberinto;
+	}
+	public static boolean entradaGuay(String entrada){
+		if (entrada.length()==1){
+			entrada=entrada.toUpperCase();
+			if (entrada.charAt(0)=='H'||entrada.charAt(0)=='Q'||entrada.charAt(0)=='F'||entrada.charAt(0)=='L'||entrada.charAt(0)=='R'){
+				return true;
+			}
+		}else if (entrada.length()>1){
+			char n;
+			for (int i=0 ; i<entrada.length() ; i++){
+				n = entrada.charAt(i);
+				if (Character.isLetter(n)){
+					n = Character.toUpperCase(n);
+				}
+				if (n=='R' || n=='L'|| n=='F'){
+				
+				}
+				else if(Character.isDigit(n)){
+					if(Character.toUpperCase(entrada.charAt(i+1))=='R'||Character.toUpperCase(entrada.charAt(i+1))=='L'||Character.toUpperCase(entrada.charAt(i+1))=='F'){
+						
+					}else{
+						return false;
+					}
+				}
+				else{
+					return false;
+				}
+			
+			}
+			return true;
+		}
+		return false;
+	}
 }
 	                    
